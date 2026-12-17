@@ -1,0 +1,38 @@
+// {
+//   "terminal.integrated.profiles.windows": {
+//     "Zephyr (cmd)": {
+//       "path": "C:\\Windows\\System32\\cmd.exe",
+//       "args": ["/k", "D:\\DoAn\\.venv\\Scripts\\activate.bat"]
+//     }
+//   },
+//   "terminal.integrated.defaultProfile.windows": "Zephyr (cmd)",
+//   "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+//   "files.associations": {
+//     "*.overlay": "dts",
+//     "prj.conf": "kconfig"
+//   }
+// }
+
+
+
+
+
+{
+  // LƯU Ý CẤU HÌNH ĐƯỜNG DẪN:
+  // Mặc định giả sử bạn mở đúng thư mục bài lab nằm ở: <workspace>/applications/<ten_bai_lab>/
+  // Do đó "${workspaceFolder}\\..\\.." sẽ trỏ về thư mục gốc <workspace> (VD: D:\DoAn).
+  // Nếu bạn đặt thư mục bài lab ở vị trí khác, hãy sửa lại đường dẫn tới file activate.bat bên dưới.
+  "terminal.integrated.profiles.windows": {
+    "Zephyr (cmd)": {
+      "path": "C:\\Windows\\System32\\cmd.exe",
+      "args": ["/k", "${workspaceFolder}\\..\\..\\.venv\\Scripts\\activate.bat"]
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "Zephyr (cmd)",
+
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+  "files.associations": {
+    "*.overlay": "dts",
+    "prj.conf": "kconfig"
+  }
+}

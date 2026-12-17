@@ -38,3 +38,5 @@ Theo bảng jumper in mặt sau và ký hiệu mặt trước bo mạch:
 | **Siêu âm (`HC-SR04`)** | Sensor API (`hc-sr04`) | 3.3V | Cổng Trắng `D9-D10` (`PC7` Trig, `PB6` Echo) | Vùng mù gần `< 2-3 cm`, đặt mặt vật cản phẳng vuông góc với 2 mắt đo. |
 | **Servo MG90 180°** | PWM (`50 Hz` / `20 ms`) | 5V | Hàng giữa cột `7` (`PA8`) | Nhớ đặt `st,prescaler = <71>` cho `TIM1` để không bị tràn bộ đếm 16-bit. |
 | **4 LED RGB (`WS2812`)** | Timing nano-giây | 3.3V | Cổng Trắng `D9-D10` (`PC7`) | Dùng `DWT->CYCCNT` (72 MHz) + `GPIOC->BSRR` + `irq_lock()` (vì `WS2812_STRIP_GPIO` chỉ hỗ trợ Nordic nRF). |
+| **Mắt đọc IR & Remote** | Ngắt ngoài (`NEC 38kHz`) | 3.3V | Cổng Trắng `D9-D10` (`PC7`) | Giải mã khung 32-bit bằng `k_cycle_get_32()`; giữ phím lâu hiện mã lặp `RPT`. |
+| **Hệ thống đa luồng** | `K_THREAD_DEFINE` + `k_mutex` + `k_msgq` | 3.3V | Kết hợp `I2C` + `A0` + `D7-D8` + `D9-D10` | Dùng `k_mutex` bảo vệ bus `I2C1` dùng chung giữa luồng DHT20 và LCD. |

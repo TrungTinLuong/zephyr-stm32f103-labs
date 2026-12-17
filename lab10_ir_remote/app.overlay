@@ -1,0 +1,38 @@
+/* app.overlay - Mắt đọc hồng ngoại IR 38kHz (D9/PC7) + LCD 16x2 I2C */
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+    leds {
+        compatible = "gpio-leds";
+        led_1: led_pa5 {
+            gpios = <&gpioa 5 GPIO_ACTIVE_HIGH>;
+            label = "LED1 (PA5)";
+        };
+        led_2: led_pc9 {
+            gpios = <&gpioc 9 GPIO_ACTIVE_HIGH>;
+            label = "LED2 (PC9)";
+        };
+    };
+
+    gpio_inputs {
+        compatible = "gpio-keys";
+        /* Mắt đọc IR bình thường ở mức 1 (idle HIGH), có sóng IR xuống mức 0 */
+        ir_sensor: ir_pc7 {
+            gpios = <&gpioc 7 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+            label = "IR Receiver (D9/PC7)";
+        };
+    };
+
+    aliases {
+        led0 = &led_1;
+        led1 = &led_2;
+        ir0  = &ir_sensor;
+    };
+};
+
+&i2c1 {
+    pinctrl-0 = <&i2c1_scl_remap1_pb8 &i2c1_sda_remap1_pb9>;
+    pinctrl-names = "default";
+    clock-frequency = <100000>;
+    status = "okay";
+};

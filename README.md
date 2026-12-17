@@ -90,6 +90,8 @@ Từ giờ bên trong mỗi bài lab, chỉ cần gõ **`west build`** (hoặc *
 - `lab07_ultrasonic`: Đo khoảng cách bằng Siêu âm `HC-SR04` (`PC7`/`PB6`) qua Sensor API, cảnh báo gần và nút `HOLD/LIVE`.
 - `lab08_servo`: Điều khiển góc quay Servo MG90 `0°–180°` bằng PWM `50 Hz` (`st,prescaler = <71>`, xung `500–2500 µs`).
 - `lab09_rgb_led`: Điều khiển 4 LED RGB `WS2812` trên `PC7` bằng bộ đếm chu kỳ `DWT->CYCCNT` (72 MHz) + `GPIOC->BSRR`.
+- `lab10_ir_remote`: Giải mã tín hiệu Remote hồng ngoại chuẩn NEC (38 kHz) bằng ngắt ngoài 2 cạnh và `k_cycle_get_32()`.
+- `lab11_rtos_multithread`: Chạy đồng thời 4 luồng (`K_THREAD_DEFINE`), bảo vệ bus I2C dùng chung bằng `k_mutex` và truyền tin qua `k_msgq`.
 
 ---
 
