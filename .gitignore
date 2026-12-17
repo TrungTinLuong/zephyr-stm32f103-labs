@@ -1,0 +1,24 @@
+# Bỏ qua thư mục build và file thực thi biên dịch của Zephyr
+build/
+**/build/
+.cache/
+*.hex
+*.bin
+*.elf
+*.map
+*.lst
+*.stat
+*.o
+*.a
+*.d
+
+# Bỏ qua file tạm Python và hệ điều hành
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+
+# Bỏ qua script/slide tạm nếu có nằm trong thư mục bài lab
+*.pptx
+make_slides.py

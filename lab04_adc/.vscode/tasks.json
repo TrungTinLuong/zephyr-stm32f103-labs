@@ -1,0 +1,142 @@
+// {
+//   "version": "2.0.0",
+//   "tasks": [
+//     {
+//       "label": "Zephyr: Build",
+//       "type": "process",
+//       "command": "D:\\DoAn\\.venv\\Scripts\\west.exe",
+//       "args": ["build", "-p", "auto", "-b", "stm32_min_dev/stm32f103xb", "."],
+//       "group": { "kind": "build", "isDefault": true },
+//       "problemMatcher": ["$gcc"]
+//     },
+//     {
+//       "label": "Zephyr: Pristine Build",
+//       "type": "process",
+//       "command": "D:\\DoAn\\.venv\\Scripts\\west.exe",
+//       "args": ["build", "-p", "always", "-b", "stm32_min_dev/stm32f103xb", "."],
+//       "problemMatcher": ["$gcc"]
+//     },
+//     {
+//       "label": "Zephyr: Flash",
+//       "type": "process",
+//       "command": "D:\\DoAn\\.venv\\Scripts\\west.exe",
+//       "args": ["flash"],
+//       "problemMatcher": []
+//     },
+//     {
+//       "label": "Zephyr: Build + Flash",
+//       "dependsOrder": "sequence",
+//       "dependsOn": ["Zephyr: Build", "Zephyr: Flash"],
+//       "problemMatcher": []
+//     }
+//   ]
+// }
+
+
+
+// {
+//   "version": "2.0.0",
+//   "tasks": [
+//     {
+//       "label": "Zephyr: Build",
+//       "type": "process",
+//       "command": "D:\\DoAn\\.venv\\Scripts\\west.exe",
+//       "args": ["build", "-p", "auto", "-b", "stm32_min_dev/stm32f103xb", "."],
+//       "options": {
+//         "env": {
+//           "PATH": "D:\\DoAn\\.venv\\Scripts;C:\\Program Files\\CMake\\bin;G:\\Bin\\2026\\STM32CubeIDE_1.7.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.win32_2.0.0.202105311346\\tools\\bin;${env:PATH}"
+//         }
+//       },
+//       "group": { "kind": "build", "isDefault": true },
+//       "problemMatcher": ["$gcc"]
+//     },
+//     {
+//       "label": "Zephyr: Pristine Build",
+//       "type": "process",
+//       "command": "D:\\DoAn\\.venv\\Scripts\\west.exe",
+//       "args": ["build", "-p", "always", "-b", "stm32_min_dev/stm32f103xb", "."],
+//       "options": {
+//         "env": {
+//           "PATH": "D:\\DoAn\\.venv\\Scripts;C:\\Program Files\\CMake\\bin;G:\\Bin\\2026\\STM32CubeIDE_1.7.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.win32_2.0.0.202105311346\\tools\\bin;${env:PATH}"
+//         }
+//       },
+//       "problemMatcher": ["$gcc"]
+//     },
+//     {
+//       "label": "Zephyr: Flash",
+//       "type": "process",
+//       "command": "D:\\DoAn\\.venv\\Scripts\\west.exe",
+//       "args": ["flash"],
+//       "options": {
+//         "env": {
+//           "PATH": "D:\\DoAn\\.venv\\Scripts;C:\\Program Files\\CMake\\bin;G:\\Bin\\2026\\STM32CubeIDE_1.7.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.win32_2.0.0.202105311346\\tools\\bin;${env:PATH}"
+//         }
+//       },
+//       "problemMatcher": []
+//     },
+//     {
+//       "label": "Zephyr: Build + Flash",
+//       "dependsOrder": "sequence",
+//       "dependsOn": ["Zephyr: Build", "Zephyr: Flash"],
+//       "problemMatcher": []
+//     }
+//   ]
+// }
+
+
+
+
+
+
+{
+  // LƯU Ý ĐƯỜNG DẪN:
+  // - "command" dùng đường dẫn tương đối tới .venv của workspace (${workspaceFolder}\..\..).
+  // - "PATH" ưu tiên lấy ninja/west trong .venv, kèm thư mục CMake mặc định và biến PATH hệ thống.
+  // - Nếu máy bạn cài CMake ở ổ khác, hãy sửa lại đường dẫn C:\\Program Files\\CMake\\bin bên dưới.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Zephyr: Build",
+      "type": "process",
+      "command": "${workspaceFolder}\\..\\..\\.venv\\Scripts\\west.exe",
+      "args": ["build", "-p", "auto", "-b", "stm32_min_dev/stm32f103xb", "."],
+      "options": {
+        "env": {
+          "PATH": "${workspaceFolder}\\..\\..\\.venv\\Scripts;C:\\Program Files\\CMake\\bin;${env:PATH}"
+        }
+      },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Zephyr: Pristine Build",
+      "type": "process",
+      "command": "${workspaceFolder}\\..\\..\\.venv\\Scripts\\west.exe",
+      "args": ["build", "-p", "always", "-b", "stm32_min_dev/stm32f103xb", "."],
+      "options": {
+        "env": {
+          "PATH": "${workspaceFolder}\\..\\..\\.venv\\Scripts;C:\\Program Files\\CMake\\bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Zephyr: Flash",
+      "type": "process",
+      "command": "${workspaceFolder}\\..\\..\\.venv\\Scripts\\west.exe",
+      "args": ["flash"],
+      "options": {
+        "env": {
+          "PATH": "${workspaceFolder}\\..\\..\\.venv\\Scripts;C:\\Program Files\\CMake\\bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Zephyr: Build + Flash",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Zephyr: Build", "Zephyr: Flash"],
+      "problemMatcher": []
+    }
+  ]
+}

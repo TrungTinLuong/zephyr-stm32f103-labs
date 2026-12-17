@@ -1,0 +1,23 @@
+/* app.overlay - Cấu hình chuẩn cho kit LOTUS STM32F103 */
+/ {
+    chosen {
+        zephyr,console = &usart1;
+    };
+
+    leds {
+        compatible = "gpio-leds";
+        debug_led: led_debug {
+            gpios = <&gpioa 5 GPIO_ACTIVE_HIGH>;
+            label = "User LED1 (PA5)";
+        };
+    };
+
+    aliases {
+        led0 = &debug_led;
+    };
+};
+
+&usart1 {
+    current-speed = <115200>;
+    status = "okay";
+};

@@ -1,0 +1,33 @@
+/* app.overlay - Cấu hình Bus I2C1 (PB8/PB9) + Cảm biến DHT20 (0x38) */
+/ {
+    leds {
+        compatible = "gpio-leds";
+        led_1: led_pa5 {
+            gpios = <&gpioa 5 GPIO_ACTIVE_HIGH>;
+            label = "LED1 (PA5)";
+        };
+        led_2: led_pc9 {
+            gpios = <&gpioc 9 GPIO_ACTIVE_HIGH>;
+            label = "LED2 (PC9)";
+        };
+    };
+
+    aliases {
+        led0 = &led_1;
+        led1 = &led_2;
+    };
+};
+
+/* Chuyển bus I2C1 sang PB8 (SCL) và PB9 (SDA) và gắn thiết bị DHT20 */
+&i2c1 {
+    pinctrl-0 = <&i2c1_scl_remap1_pb8 &i2c1_sda_remap1_pb9>;
+    pinctrl-names = "default";
+    clock-frequency = <100000>;
+    status = "okay";
+
+    dht20: dht20@38 {
+        compatible = "aosong,dht20";
+        reg = <0x38>;
+        status = "okay";
+    };
+};
