@@ -1,0 +1,45 @@
+/* app.overlay - Cảm biến Siêu âm HC-SR04 (D9=PC7 Trigger, D10=PB6 Echo) + LCD I2C */
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+    leds {
+        compatible = "gpio-leds";
+        led_1: led_pa5 {
+            gpios = <&gpioa 5 GPIO_ACTIVE_HIGH>;
+            label = "LED1 (PA5)";
+        };
+        led_2: led_pc9 {
+            gpios = <&gpioc 9 GPIO_ACTIVE_HIGH>;
+            label = "LED2 (PC9)";
+        };
+    };
+
+    gpio_inputs {
+        compatible = "gpio-keys";
+        user_btn: btn_pc13 {
+            gpios = <&gpioc 13 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+            label = "USER Button (PC13)";
+        };
+    };
+
+    /* Khai báo node cảm biến Siêu âm chuẩn Zephyr hc-sr04 */
+    us0: hc_sr04 {
+        compatible = "hc-sr04";
+        trigger-gpios = <&gpioc 7 GPIO_ACTIVE_HIGH>;
+        echo-gpios = <&gpiob 6 GPIO_ACTIVE_HIGH>;
+        status = "okay";
+    };
+
+    aliases {
+        led0 = &led_1;
+        led1 = &led_2;
+        sw0  = &user_btn;
+    };
+};
+
+&i2c1 {
+    pinctrl-0 = <&i2c1_scl_remap1_pb8 &i2c1_sda_remap1_pb9>;
+    pinctrl-names = "default";
+    clock-frequency = <100000>;
+    status = "okay";
+};
